@@ -1,0 +1,123 @@
+[Audit] {
+  "rows": 5000,
+  "columns": 14,
+  "missing_values": 0,
+  "duplicate_rows": 0,
+  "duplicate_ids": 0,
+  "negative_experience_rows": 52,
+  "invalid_zip_rows": 1,
+  "unique_zip_codes": 467,
+  "age_experience_corr": 0.9942,
+  "positive_class_share": 0.096
+}
+
+[EDA] statistical tests
+                   feature           test  statistic       p_value  median_accepted  median_declined
+                      Age Mann-Whitney U  668577.50  2.322753e-01             44.0             46.0
+                   Income Mann-Whitney U 1276064.50 4.909104e-161            142.0             58.0
+                    CCAvg Mann-Whitney U 1114052.50  7.752519e-85              3.8              1.4
+                 Mortgage Mann-Whitney U  760062.50  1.837670e-04              0.0              0.0
+                   Family     Chi-square      21.48  8.359899e-05              NaN              NaN
+                Education     Chi-square      88.64  5.650502e-20              NaN              NaN
+       Securities Account     Chi-square       3.45  6.325278e-02              NaN              NaN
+               CD Account     Chi-square     449.34  1.003080e-99              NaN              NaN
+                   Online     Chi-square       0.36  5.481279e-01              NaN              NaN
+               CreditCard     Chi-square       0.34  5.585706e-01              NaN              NaN
+ZIP Code (2-digit region)     Chi-square       1.43  9.845716e-01              NaN              NaN
+
+[EDA] skew / outliers
+  feature  skew  iqr_outliers  outlier_acceptance_rate  share_zero
+     Age -0.03             0                      NaN       0.000
+  Income  0.86            70                    0.429       0.000
+   CCAvg  1.62           255                    0.392       0.020
+Mortgage  2.14           233                    0.330       0.692
+
+[EDA] acceptance: Income>100k = 0.363, Income<=100k = 0.012
+[EDA] Spearman with target:
+ Personal Loan         1.000
+Income                0.428
+CD Account            0.337
+CCAvg                 0.309
+Education             0.138
+Family                0.063
+Mortgage              0.059
+Securities Account    0.031
+Online                0.010
+CreditCard            0.010
+Experience           -0.019
+Age                  -0.019
+
+[Split] train=4000 (pos 0.096), test=1000 (pos 0.096)
+
+[CV default]
+               model  accuracy_mean  accuracy_std  precision_mean  precision_std  recall_mean  recall_std  f1_mean  f1_std  roc_auc_mean  roc_auc_std  pr_auc_mean  pr_auc_std
+     Dummy baseline          0.904         0.000           0.000          0.000        0.000       0.000    0.000   0.000         0.500        0.000        0.096       0.001
+Logistic Regression          0.956         0.009           0.873          0.059        0.638       0.062    0.736   0.055         0.960        0.012        0.840       0.049
+      Random Forest          0.985         0.003           0.972          0.022        0.872       0.029    0.919   0.017         0.997        0.002        0.981       0.008
+  Gradient Boosting          0.984         0.003           0.953          0.026        0.878       0.041    0.913   0.017         0.997        0.001        0.978       0.006
+
+[Seen / training-set metrics]
+               model  accuracy  precision  recall    f1  roc_auc  pr_auc
+     Dummy baseline     0.904      0.000   0.000 0.000    0.500   0.096
+Logistic Regression     0.958      0.877   0.648 0.746    0.962   0.847
+      Random Forest     1.000      1.000   1.000 1.000    1.000   1.000
+  Gradient Boosting     0.992      0.981   0.935 0.957    0.999   0.994
+
+[Tuning]
+               model  best_cv_f1                                                                         best_params  n_candidates
+Logistic Regression    0.748302                                                     {"C": 10, "class_weight": null}            10
+      Random Forest    0.920653 {"class_weight": null, "max_depth": 12, "min_samples_leaf": 1, "n_estimators": 500}            24
+  Gradient Boosting    0.929081                         {"learning_rate": 0.1, "max_depth": 3, "n_estimators": 400}            18
+
+[CV tuned]
+               model  accuracy_mean  accuracy_std  precision_mean  precision_std  recall_mean  recall_std  f1_mean  f1_std  roc_auc_mean  roc_auc_std  pr_auc_mean  pr_auc_std
+     Dummy baseline          0.904         0.000           0.000          0.000        0.000       0.000    0.000   0.000         0.500        0.000        0.096       0.001
+Logistic Regression          0.958         0.010           0.864          0.062        0.662       0.069    0.748   0.063         0.959        0.012        0.842       0.048
+      Random Forest          0.986         0.004           0.969          0.027        0.878       0.031    0.921   0.022         0.997        0.001        0.983       0.007
+  Gradient Boosting          0.987         0.004           0.957          0.029        0.904       0.024    0.929   0.021         0.997        0.001        0.982       0.007
+
+[Threshold] best OOF F1 0.931 at t = 0.26 (0.5 gives 0.929)
+
+[Feature engineering CV]
+                    model  accuracy_mean  accuracy_std  precision_mean  precision_std  recall_mean  recall_std  f1_mean  f1_std  roc_auc_mean  roc_auc_std  pr_auc_mean  pr_auc_std
+    GB original features         0.9868        0.0039          0.9567         0.0288       0.9036      0.0242   0.9291  0.0206        0.9973       0.0013       0.9818      0.0070
+GB + engineered features         0.9868        0.0036          0.9565         0.0223       0.9036      0.0337   0.9288  0.0197        0.9976       0.0010       0.9816      0.0074
+
+[TEST set]
+                               model  threshold  accuracy  precision  recall    f1  roc_auc  pr_auc
+                     Dummy baseline       0.50     0.904      0.000   0.000 0.000    0.500   0.096
+                Logistic Regression       0.50     0.960      0.850   0.708 0.773    0.962   0.860
+                      Random Forest       0.50     0.993      0.978   0.948 0.963    0.999   0.992
+                  Gradient Boosting       0.50     0.993      0.968   0.958 0.963    0.999   0.995
+Gradient Boosting (tuned threshold)       0.26     0.989      0.913   0.979 0.945    0.999   0.995
+
+[Permutation importance]
+            feature   mean    std
+            Income 0.8156 0.0161
+         Education 0.3002 0.0253
+            Family 0.1889 0.0219
+             CCAvg 0.0628 0.0092
+               Age 0.0092 0.0034
+        CD Account 0.0057 0.0045
+            Online 0.0008 0.0006
+        CreditCard 0.0007 0.0004
+          Mortgage 0.0004 0.0005
+Securities Account 0.0003 0.0009
+
+[LR odds ratios]
+                 feature   coef  odds_ratio
+       edu__Education_3  4.050      57.426
+       edu__Education_2  3.995      54.327
+        bin__CD Account  3.809      45.111
+            num__Income  2.712      15.064
+            num__Family  0.666       1.946
+             num__CCAvg  0.307       1.359
+          num__Mortgage  0.092       1.097
+               num__Age  0.064       1.066
+            bin__Online -0.769       0.464
+bin__Securities Account -0.777       0.460
+        bin__CreditCard -0.991       0.371
+
+[Business] top-87 contacts capture 90% of acceptors; top-93 capture 95%
+
+Done in 138 s. Figures -> figures/, tables -> results/

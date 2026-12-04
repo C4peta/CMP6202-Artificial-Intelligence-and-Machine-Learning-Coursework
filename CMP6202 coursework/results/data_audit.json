@@ -1,0 +1,12 @@
+{
+  "rows": 5000,
+  "columns": 14,
+  "missing_values": 0,
+  "duplicate_rows": 0,
+  "duplicate_ids": 0,
+  "negative_experience_rows": 52,
+  "invalid_zip_rows": 1,
+  "unique_zip_codes": 467,
+  "age_experience_corr": 0.9942,
+  "positive_class_share": 0.096
+}

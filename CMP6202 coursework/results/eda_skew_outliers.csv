@@ -1,0 +1,5 @@
+feature,skew,iqr_outliers,outlier_acceptance_rate,share_zero
+Age,-0.03,0,,0.0
+Income,0.86,70,0.429,0.0
+CCAvg,1.62,255,0.392,0.02
+Mortgage,2.14,233,0.33,0.692
